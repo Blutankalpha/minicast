@@ -74,18 +74,7 @@ it to run. MiniCast appears in the system tray.
 
 ### macOS (packaged app)
 
-Download `MiniCast.dmg` from [Releases](../../releases), open it, drag
-`MiniCast.app` to `Applications`, then launch it. MiniCast appears in
-the menu bar.
-
-On first launch, you may need to right-click the app and select **Open**
-to bypass Gatekeeper because the app is unsigned.
-
-macOS users must also install mpv:
-
-``` bash
-brew install mpv
-```
+I can't support macOS, as I don't have an Apple device to build it on. You can still run it from source.
 
 ### Run from source
 
