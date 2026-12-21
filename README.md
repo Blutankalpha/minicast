@@ -1,36 +1,36 @@
-> **Fork:** music no longer opens an album-art window. A "Now playing" card slides in at the top right of the main monitor, coloured from the artwork. Video casting is unchanged. Running from source needs Tk (included with python.org installers).
-
 # MiniCast
 
-A lightweight, cross-platform DLNA / UPnP media renderer that turns your PC into a cast target. Built on [mpv](https://mpv.io) for playback and runs as a system-tray app on Windows, macOS, and Linux.
+A lightweight, cross-platform DLNA / UPnP media renderer that turns your
+PC into a cast target. Built on [mpv](https://mpv.io) for playback and
+runs as a system-tray app on Windows, macOS, and Linux.
 
-> 一个轻量级、跨平台的 DLNA / UPnP 媒体渲染器，能把你的电脑变成投屏接收端。基于 [mpv](https://mpv.io) 播放，以系统托盘程序形式运行于 Windows、macOS 和 Linux。
+> **Fork:** Music no longer opens a separate window. A **Now playing**
+> card slides in at the top right of the main monitor. Running from
+> source now requires Tk, which is included with the python.org
+> installers.
 
----
+------------------------------------------------------------------------
 
-## ✨ Features | 功能特性
+## Features
 
-- **Cast receiver** — any DLNA control point (VLC, BubbleUPnP, Windows "Cast to Device", etc.) can discover and play to MiniCast.
-- **mpv-powered playback** — full format support, hardware decoding, configurable window position & size.
-- **Tray-native UI** — lives in the system tray; no main window, no clutter. Flat, separator-grouped menu.
-- **Cross-platform** — Windows / macOS / Linux.
-- **i18n** — English & 简体中文, switches with the system language.
+-   **Cast receiver** --- any DLNA control point (VLC, BubbleUPnP,
+    Windows "Cast to Device", etc.) can discover and play to MiniCast.
+-   **mpv-powered playback** --- full format support, hardware decoding,
+    configurable window position and size.
+-   **Tray-native UI** --- lives in the system tray; no main window, no
+    clutter. Flat, separator-grouped menu.
+-   **Cross-platform** --- Windows, macOS, and Linux.
+-   **Internationalization** --- English and Simplified Chinese,
+    switching with the system language.
 
-> - **投屏接收** — 任何 DLNA 控制端（VLC、BubbleUPnP、Windows「投放到设备」等）都能发现并向 MiniCast 投屏。
-> - **基于 mpv** — 全格式支持、硬件解码、窗口位置与大小可配置。
-> - **原生托盘界面** — 仅驻留系统托盘，无主窗口、无干扰；采用扁平的、分隔符分组的菜单结构。
-> - **跨平台** — Windows / macOS / Linux。
-> - **国际化** — 中英双语，随系统语言自动切换。
+------------------------------------------------------------------------
 
----
+## Tray menu
 
-## 📷 Tray menu | 托盘菜单
+The tray menu is laid out as a single, separator-grouped list (no nested
+"Settings ▸" submenu):
 
-The tray menu is laid out as a single, separator-grouped list (no nested "Settings ▸" submenu):
-
-> 托盘菜单采用扁平结构，用分隔符分区（没有嵌套的「Setting ▸」子菜单）：
-
-```
+``` text
 Stop Cast                       ← toggle the renderer (Start Cast when idle)
 Copy Video URI                  ← appears while casting
 ─────────────
@@ -49,179 +49,207 @@ Start At Login                  ← packaged builds only
 Quit
 ```
 
-| English | 中文 |
-|---|---|
-| Stop Cast / Start Cast | 停止投屏 / 开始投屏 |
-| Copy Video URI | 复制视频链接 |
-| Listening | 监听 |
-| Player Position | 播放器位置 |
-| Player Size | 播放器大小 |
-| Hardware Decode | 硬件解码 |
-| Player Ontop | 窗口置顶 |
-| Appearance | 外观 |
-| Open Config Directory | 打开配置目录 |
-| Start At Login | 开机自启 |
-| Quit | 退出 |
+  Menu item
+  ------------------------
+  Stop Cast / Start Cast
+  Copy Video URI
+  Listening
+  Player Position
+  Player Size
+  Hardware Decode
+  Player Ontop
+  Appearance
+  Open Config Directory
+  Start At Login
+  Quit
 
----
+------------------------------------------------------------------------
 
-## 🚀 Quick start | 快速开始
+## Quick start
 
-### Windows (packaged exe)
+### Windows (packaged EXE)
 
-Download `MiniCast.exe` from [Releases](../../releases), double-click to run. It appears in the system tray.
-
-> 从 [Releases](../../releases) 下载 `MiniCast.exe`，双击运行。程序会出现在系统托盘。
+Download `MiniCast.exe` from [Releases](../../releases) and double-click
+it to run. MiniCast appears in the system tray.
 
 ### macOS (packaged app)
 
-Download `MiniCast.dmg` from [Releases](../../releases), open it, drag `MiniCast.app` to `Applications`, then launch. It appears in the menu bar. Note: on first launch you may need to right-click → **Open** to bypass Gatekeeper (the app is unsigned).
+Download `MiniCast.dmg` from [Releases](../../releases), open it, drag
+`MiniCast.app` to `Applications`, then launch it. MiniCast appears in
+the menu bar.
 
-> 从 [Releases](../../releases) 下载 `MiniCast.dmg`，打开后将 `MiniCast.app` 拖到「应用程序」，再启动。程序会出现在顶部菜单栏。注意：首次启动可能需要右键 → **打开** 来绕过 Gatekeeper（应用未签名）。macOS 用户还需先 `brew install mpv` 安装播放器。
+On first launch, you may need to right-click the app and select **Open**
+to bypass Gatekeeper because the app is unsigned.
 
-### Run from source | 从源码运行
+macOS users must also install mpv:
 
-**Requirements | 环境要求：** Python 3.9+
+``` bash
+brew install mpv
+```
 
-```bash
-# 1. install dependencies | 安装依赖
+### Run from source
+
+**Requirements:** Python 3.9+
+
+Running from source also requires Tk. Tk is included with the installers
+from [python.org](https://www.python.org/downloads/).
+
+``` bash
+# 1. Install common dependencies
 pip install -r requirements/common.txt
-# Windows:  pip install pystray pillow pyperclip pywin32
-# macOS:    pip install rumps pyperclip
-# Linux:    pip install pystray pillow pyperclip
 
-# 2. fetch the mpv player binary | 准备 mpv 播放器
-#    put mpv.exe (Windows) / mpv (macOS,Linux) into ./bin/
+# Install platform-specific dependencies:
+# Windows
+pip install pystray pillow pyperclip pywin32
 
-# 3. run | 运行
+# macOS
+pip install rumps pyperclip
+
+# Linux
+pip install pystray pillow pyperclip
+
+# 2. Fetch the mpv player binary
+# Put mpv.exe (Windows) or mpv (macOS/Linux) into ./bin/
+
+# 3. Run
 python minicast.py
 ```
 
----
+------------------------------------------------------------------------
 
-## 🔧 Configuration | 配置
+## Configuration
 
-Config & log location | 配置与日志位置:
+Configuration and log locations:
 
-- **Windows**: `%APPDATA%\MiniCast\`
-- **macOS**: `~/Library/Application Support/MiniCast/`
-- **Linux**: `~/.config/minicast/`
+-   **Windows:** `%APPDATA%\MiniCast\`
+-   **macOS:** `~/Library/Application Support/MiniCast/`
+-   **Linux:** `~/.config/minicast/`
 
-`minicast_setting.json` stores your preferences; `minicast.log` is the runtime log.
+`minicast_setting.json` stores your preferences; `minicast.log` is the
+runtime log.
 
-> `minicast_setting.json` 存储你的偏好设置；`minicast.log` 是运行时日志。
+### Translations
 
-### Translations | 翻译
+Source strings live in `i18n/zh_CN/LC_MESSAGES/minicast.po`; the runtime
+reads the compiled `minicast.mo` file.
 
-Source strings live in `i18n/zh_CN/LC_MESSAGES/minicast.po`; the runtime only reads the compiled `minicast.mo`. After editing the `.po`, recompile it (no external `msgfmt` needed):
+After editing the `.po` file, recompile it (no external `msgfmt`
+required):
 
-> 翻译源文件在 `i18n/zh_CN/LC_MESSAGES/minicast.po`，运行时只读取编译后的 `minicast.mo`。修改 `.po` 后需重新编译（无需安装外部 `msgfmt`）：
-
-```bash
-python build_i18n.py            # or: python setup.py compile_catalog
+``` bash
+python build_i18n.py
+# Or:
+python setup.py compile_catalog
 ```
 
-## How it works | 工作原理
+------------------------------------------------------------------------
+
+## How it works
 
 MiniCast is a self-contained UPnP/DLNA stack:
 
-- **SSDP** (`ssdp.py`) — device discovery on the local network (multicast M-SEARCH / NOTIFY).
-- **Device description** (`xml/`) — serves `Description.xml` and the service SCPDs.
-- **HTTP server** (`server.py`, CherryPy) — implements `AVTransport` and `RenderingControl` services.
-- **Renderer** (`renderer.py`, `minicast_renderer/mpv.py`) — bridges UPnP SetAVTransportURI / Play / Pause / Stop to an mpv player instance.
+-   **SSDP** (`ssdp.py`) --- device discovery on the local network
+    (multicast M-SEARCH / NOTIFY).
+-   **Device description** (`xml/`) --- serves `Description.xml` and the
+    service SCPDs.
+-   **HTTP server** (`server.py`, CherryPy) --- implements the
+    `AVTransport` and `RenderingControl` services.
+-   **Renderer** (`renderer.py`, `minicast_renderer/mpv.py`) --- bridges
+    UPnP `SetAVTransportURI` / `Play` / `Pause` / `Stop` commands to an
+    mpv player instance.
 
-> MiniCast 是一个自包含的 UPnP/DLNA 协议栈：
->
-> - **SSDP**（`ssdp.py`）— 局域网设备发现（组播 M-SEARCH / NOTIFY）。
-> - **设备描述**（`xml/`）— 提供 `Description.xml` 和各服务的 SCPD 描述。
-> - **HTTP 服务**（`server.py`，基于 CherryPy）— 实现 `AVTransport` 和 `RenderingControl` 服务。
-> - **渲染器**（`renderer.py`、`minicast_renderer/mpv.py`）— 把 UPnP 的 SetAVTransportURI / Play / Pause / Stop 桥接到 mpv 播放器实例。
+------------------------------------------------------------------------
 
-## 🏗️ Build | 打包
+## Build
 
-### Automated (CI) | 自动构建（推荐）
+### Automated (CI)
 
-Push a version tag and GitHub Actions builds **both** platforms automatically,
-attaching them to the Release:
+Push a version tag and GitHub Actions builds both platforms
+automatically, attaching the artifacts to the GitHub Release:
 
-> 推送版本号 tag，GitHub Actions 会**自动构建两个平台**并附加到 Release：
-
-```bash
+``` bash
 git tag v1.1.0
 git push origin v1.1.0
-# Windows builds MiniCast.exe, macOS builds MiniCast.app + MiniCast.dmg
 ```
 
-The workflow lives in [`.github/workflows/build.yml`](.github/workflows/build.yml).
+-   Windows builds `MiniCast.exe`.
+-   macOS builds `MiniCast.app` and `MiniCast.dmg`.
 
-### Local build | 本地打包
+The workflow lives in
+[`.github/workflows/build.yml`](.github/workflows/build.yml).
 
-**Windows** — single-file `MiniCast.exe`:
+### Local build
 
-> **Windows** —— 单文件 `MiniCast.exe`：
+**Windows** --- single-file `MiniCast.exe`:
 
-```bash
+``` bash
 pip install pyinstaller pywin32
 pyinstaller MiniCast.spec --noconfirm
-# output | 产物: dist/MiniCast.exe
+# Output: dist/MiniCast.exe
 ```
 
-**macOS** — `.app` bundle + `.dmg` (run on a Mac):
+**macOS** --- `.app` bundle (run on a Mac):
 
-> **macOS** —— `.app` 应用包 + `.dmg`（需在 Mac 上运行）：
-
-```bash
-brew install mpv                       # player is provided by Homebrew
+``` bash
+brew install mpv
 pip install -r requirements/common.txt -r requirements/darwin.txt pyinstaller
 pyinstaller MiniCast-Mac.spec --noconfirm
-# output | 产物: dist/MiniCast.app
+# Output: dist/MiniCast.app
 ```
 
-### Build tools | 构建工具
+### Build tools
 
-| Script | Purpose |
-|---|---|
-| `MiniCast.spec` | PyInstaller spec → Windows `.exe` |
-| `MiniCast-Mac.spec` | PyInstaller spec → macOS `.app` (menu-bar, no dock icon) |
-| `build_i18n.py` | Compile `.po` → `.mo` translations (pure Python, no `msgfmt` needed) |
-| `make_icons.py` | Regenerate app/tray icons from scratch via Pillow (Cast glyph, blue→violet gradient) |
-| `setup.py compile_catalog` | Same as `build_i18n.py`, exposed as a setuptools command |
+  -----------------------------------------------------------------------
+  Script                              Purpose
+  ----------------------------------- -----------------------------------
+  `MiniCast.spec`                     PyInstaller spec for the Windows
+                                      `.exe`
 
-> | 脚本 | 用途 |
-> |---|---|
-> | `MiniCast.spec` | PyInstaller 配置 → Windows `.exe` |
-> | `MiniCast-Mac.spec` | PyInstaller 配置 → macOS `.app`（菜单栏应用，无 Dock 图标） |
-> | `build_i18n.py` | 编译 `.po` → `.mo` 翻译（纯 Python，无需 `msgfmt`） |
-> | `make_icons.py` | 用 Pillow 从零重新生成应用/托盘图标（Cast 符号，蓝紫渐变） |
-> | `setup.py compile_catalog` | 等同于 `build_i18n.py`，作为 setuptools 命令暴露 |
+  `MiniCast-Mac.spec`                 PyInstaller spec for the macOS
+                                      `.app` (menu-bar app, no Dock icon)
 
-## 📄 License | 许可证
+  `build_i18n.py`                     Compile `.po` files to `.mo`
+                                      translations (pure Python; no
+                                      `msgfmt` required)
 
-[MITNC-1.0（MIT + NO CLAUDE 许可）](LICENSE)：对所有人保持 MIT 开放，惟 Anthropic 及其关联方（含 Claude）除外
+  `make_icons.py`                     Regenerate app and tray icons using
+                                      Pillow (Cast glyph, blue-to-violet
+                                      gradient)
 
----
+  `setup.py compile_catalog`          Same as `build_i18n.py`, exposed as
+                                      a setuptools command
+  -----------------------------------------------------------------------
 
-## 🤝 Credits | 致谢
+------------------------------------------------------------------------
 
-MiniCast is inspired by [Macast](https://github.com/xfangfang/Macast). Built on [mpv](https://mpv.io), [CherryPy](https://cherrypy.dev/), [pystray](https://github.com/moses-palmer/pystray), and [rumps](https://github.com/jaredks/rumps).
+## License
 
-> MiniCast 受 [Macast](https://github.com/xfangfang/Macast) 启发。基于 [mpv](https://mpv.io)、[CherryPy](https://cherrypy.dev/)、[pystray](https://github.com/moses-palmer/pystray)、[rumps](https://github.com/jaredks/rumps) 构建。
+[MITNC-1.0 (MIT + NO CLAUDE License)](LICENSE): MIT-open to everyone
+except Anthropic and its affiliates, including Claude.
 
----
+Modifications were completed using an ISO 27001-certified Claude
+environment, intended to prevent training or repository information from
+reaching Anthropic.
 
-## ☕ Support | 支持作者
+------------------------------------------------------------------------
 
-MiniCast is free and open source. If it helps you, a cup of coffee is greatly appreciated! ☕
+## Credits
 
-> MiniCast 是完全免费开源的。如果它对你有帮助，欢迎请作者喝杯咖啡！☕
+MiniCast is developed by
+[FreedomNTD](https://github.com/freedomNTD/minicast) and inspired by
+[Macast](https://github.com/xfangfang/Macast).
 
-<table>
-  <tr>
-    <td align="center"><img src="minicast/assets/donate_alipay.jpg" width="200" alt="Alipay" /><br/><b>支付宝 / Alipay</b></td>
-    <td align="center"><img src="minicast/assets/donate_wechat.png" width="200" alt="WeChat Pay" /><br/><b>微信 / WeChat Pay</b></td>
-  </tr>
-</table>
+Built on [mpv](https://mpv.io), [CherryPy](https://cherrypy.dev/),
+[pystray](https://github.com/moses-palmer/pystray), and
+[rumps](https://github.com/jaredks/rumps).
 
-Thank you for your support! 🙏
+------------------------------------------------------------------------
 
-> 感谢你的支持！🙏
+## Support
+
+MiniCast is free and open source. If you like the project, you can
+support the original maintainers through the donation link on their
+GitHub repository:
+
+[Support the original MiniCast
+maintainers](https://github.com/freedomNTD/minicast)
