@@ -74,7 +74,8 @@ it to run. MiniCast appears in the system tray.
 
 ### macOS (packaged app)
 
-I can't support macOS, as I don't have an Apple device to build it on. You can still run it from source.
+I can't validate the macOS binary, but you can follow the steps from the base repository:
+Download `MiniCast.dmg` from [Releases](../../releases), open it, drag `MiniCast.app` to `Applications`, then launch. It appears in the menu bar. Note: on first launch you may need to right-click → **Open** to bypass Gatekeeper (the app is unsigned).
 
 ### Run from source
 
